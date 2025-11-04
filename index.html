@@ -26,7 +26,7 @@
             .button-link {
                 background-color: #37cd29; 
                 color: rgb(255, 255, 255) !important;
-                font-size: 45px;
+                font-size: 1.5em;
                 border-radius:10px;
                 transition: background-color 0.2s ease, color 0.2s ease;
             }
@@ -40,6 +40,69 @@
                 background-color: #ad1b88 !important; 
                 color: #e4f5e5 !important;  
             }
+
+            .producto-card {
+                 max-width: auto;
+                 height: auto; 
+            }
+
+            .img-cont {
+                padding-top: 75%;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .img-cont-2 {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .product-img-cover {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .row.pb-5.g-0 {
+                align-items: stretch;
+            }
+
+            .d-grid.product-grid-2-cols { 
+                display: block; 
+            }
+
+             @media (min-width: 992px) {
+                /* Contenedor principal: Activa Grid y estira elementos */
+                .d-lg-grid.product-grid-2-cols {
+                    display: grid !important; 
+                    grid-template-columns: 1fr 1fr; 
+                    align-items: stretch; /* Crucial para igualar alturas */
+                }
+
+                /* --- SOLUCIÓN: Hacemos que la imagen imponga la altura --- */
+                .d-lg-grid.product-grid-2-cols .product-grid-item:first-child .img-cont {
+                    /* IMPORTANTE: Comenta o elimina height: 100%; */
+                    /* height: 100%; */ 
+                    
+                    /* IMPORTANTE: Mantenemos el padding-top (la altura de la imagen) 
+                    y aseguramos que el contenedor de la imagen se muestre como un bloque */
+                    padding-top: 75%; /* Mantiene la relación de aspecto de la imagen como referencia de altura */
+                    display: block;
+                }
+
+                /* --- Ajustes de bordes --- */
+                .d-lg-grid.product-grid-2-cols .product-grid-item:first-child .img-cont {
+                    border-top-right-radius: 0 !important;
+                    border-bottom-right-radius: 0 !important;
+                }
+                .d-lg-grid.product-grid-2-cols .product-grid-item:last-child .bg-primary {
+                    border-top-left-radius: 0 !important;
+                    border-bottom-left-radius: 0 !important;
+                }
+            }
         </style>
 
 
@@ -47,11 +110,11 @@
         
     </head>
 
-    <div class="container-fluid"> 
+    <div class="container-xl"> 
 
-        <h1 class="display-1 text-center fw-bold">Tienda de <span class="display-1 text-info fw-bold">Muebles</span></h1>
+        <h1 class="display-3 text-center fw-bold">Tienda de <span class="display-2 text-info fw-bold">Muebles</span></h1>
 
-        <ul class="nav nav-justified bg-dark fw-bold fs-4">
+        <ul class="nav nav-justified bg-dark fw-bold fs-5 ">
             <li class="nav-item">
                 <a class="nav-link active text-light" aria-current="page" href="#">Inicio</a>
             </li>
@@ -75,23 +138,23 @@
                 </div>
 
                 <div class="carousel-inner">
-                    <div class="carousel-item active" data-bs-interval="3000">
-                        <img src="principal.jpg" class="d-block w-100 h-80" alt="Paisaje 1">
+                    <div class="carousel-item active" data-bs-interval="4000">
+                        <img src="principal.jpg" class="d-block w-100 h-80 rounded-bottom-3" alt="Imagen 1">
                         <div class="carousel-caption d-none d-md-block" >
-                            <h5>Producto Principal</h5>
+                            <h2>Producto Principal</h2>
                         </div>
                     </div>
-                    <div class="carousel-item" data-bs-interval="3000">
-                        <img src="producto1.jpg" class="d-block w-100 h-80" alt="Paisaje 2">
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <img src="producto1.jpg" class="d-block w-100 h-80 rounded-bottom-3" alt="Imagen 2">
                          <div class="carousel-caption d-none d-md-block" >
-                            <h5>Producto 1</h5>
+                            <h2>Producto 1</h2>
                             <p> lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>
                         </div>
                     </div>
-                    <div class="carousel-item" data-bs-interval="3000">
-                        <img src="producto2.jpg" class="d-block w-100" alt="Paisaje 3">
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <img src="producto2.jpg" class="d-block w-100 h-80 rounded-bottom-3" alt="Imagen 3">
                         <div class="carousel-caption d-none d-md-block" >
-                            <h5>Producto 2</h5>
+                            <h2>Producto 2</h2>
                         </div>
                     </div>
 
@@ -108,37 +171,50 @@
                 </div>
         </div>
 
-        <h2 class="display-5 text-center fw-bold pb-5">Nuestros Productos</h2>
+        <h2 class="display-5 text-center fw-bold py-5 img-fluid">Nuestros Productos</h2>
 
-        <div class="d-flex flex-row pb-5">
-            <img src="producto1.jpg" class="img-fluid rounded-start-3" alt="Imagen del producto 1">
-            <div class="p-2 bg-primary rounded-end-3"> 
-                <p class="display-2 text-center text-white fw-bold m-5"> Producto 1</p>
-                <p class="display-4 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                <p class="display-1 text-center text-white fw-bold pt-5 pb-4">$12.000.00</p> 
-                <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
-            </div>  
+
+        <div class="d-flex flex-column d-lg-grid product-grid-2-cols pb-5 g-0">
+            
+            <div class="product-grid-item order-0 order-lg-0">
+                <div class="img-cont rounded-top-3 rounded-lg-start-3 rounded-lg-top-0 overflow-hidden">
+                    <img src="producto1.jpg" class="product-img-cover" alt="Imagen del producto 1">
+                </div>
+            </div>
+
+            <div class="product-grid-item order-1 order-lg-0">
+                <div class="p-4 bg-primary rounded-bottom-3 rounded-lg-end-3 rounded-lg-bottom-0 d-flex flex-column justify-content-between"> 
+                    <p class="fs-1 text-center text-white fw-bold mt-0 pt-5"> Producto 1</p>
+                    <p class="fs-5 text-center text-white mb-0 px-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos maiores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
+                    <p class="fs-1 text-center text-white fw-bold mb-0 pt-5">$12.000.00</p> 
+                    <button class="btn button-link d-block mx-auto mb-0 pb-3"> Agregar al Carrito</button>
+                </div>
+            </div> 
         </div>
 
 
-        <div class="d-flex flex-row justify-content-between align-self  pb-5">
+        <div class="d-flex flex-row justify-content-between align-self  pb-5 img-fluid">
             
             <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <img src="producto2.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-2 bg-primary d-flex flex-column  rounded-bottom-3 align-items-center"> 
-                    <p class="display-3 text-center text-white fw-bold m-5"> Producto 2</p>
-                    <p class="display-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                    <p class="display-1 text-center text-white fw-bold pt-5 pb-4">$12.000.00</p> 
+                <div class="img-cont rounded-top-3">
+                    <img src="producto2.jpg" class="product-img-cover" alt="Imagen del producto 1">
+                </div>
+                <div class="p-1 bg-primary d-flex flex-column  rounded-bottom-3 align-items-center"> 
+                    <p class="fs-1 text-center text-white fw-bold m-3"> Producto 2</p>
+                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos maiores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
+                    <p class="fs-1 text-center text-white fw-bold py-4">$12.000.00</p> 
                     <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
                 </div> 
             </div>
 
             <div class="producto-card d-flex flex-column rounded-3">
-                <img src="producto3.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-2 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
-                    <p class="display-3 text-center text-white fw-bold m-5"> Producto 3</p>
-                    <p class="display-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                    <p class="display-1 text-center text-white fw-bold pt-5 pb-4">$12.000.00</p> 
+                <div class="img-cont rounded-top-3">
+                    <img src="producto3.jpg" class="product-img-cover" alt="Imagen del producto 1">
+                </div>
+                <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
+                    <p class="fs-1 text-center text-white fw-bold m-3"> Producto 3</p>
+                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos maiores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
+                    <p class="fs-1 text-center text-white fw-bold py-4">$12.000.00</p> 
                     <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
                 </div>
             </div>
@@ -146,41 +222,41 @@
         
         
         
-        <div class="d-flex flex-row justify-content-between align-self  pb-5">
+        <div class="d-flex flex-row justify-content-between align-self  pb-5 img-fluid">
             
             <div class="producto-card d-flex flex-column rounded-3 me-4">
                 <img src="producto4.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-2 bg-primary d-flex flex-column  rounded-bottom-3 align-items-center"> 
-                    <p class="display-3 text-center text-white fw-bold m-5"> Producto 4</p>
-                    <p class="display-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                    <p class="display-1 text-center text-white fw-bold pt-5 pb-4">$12.000.00</p> 
+                <div class="p-1 bg-primary d-flex flex-column  rounded-bottom-3 align-items-center"> 
+                    <p class="fs-2 text-center text-white fw-bold m-3"> Producto 4</p>
+                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
+                    <p class="fs-2 text-center text-white fw-bold py-4">$12.000.00</p> 
                     <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
                 </div> 
             </div>
 
             <div class="producto-card d-flex flex-column rounded-3 me-4">
                 <img src="producto5.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-2 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
-                    <p class="display-3 text-center text-white fw-bold m-5"> Producto 5</p>
-                    <p class="display-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                    <p class="display-1 text-center text-white fw-bold pt-5 pb-4">$12.000.00</p> 
+                <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
+                    <p class="fs-2 text-center text-white fw-bold m-3"> Producto 5</p>
+                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
+                    <p class="fs-2 text-center text-white fw-bold py-4">$12.000.00</p> 
                     <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
                 </div>
             </div>
 
             <div class="producto-card d-flex flex-column rounded-3">
                 <img src="producto6.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-2 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
-                    <p class="display-3 text-center text-white fw-bold m-5"> Producto 6</p>
-                    <p class="display-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                    <p class="display-1 text-center text-white fw-bold pt-5 pb-4">$12.000.00</p> 
+                <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
+                    <p class="fs-2 text-center text-white fw-bold m-3"> Producto 6</p>
+                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
+                    <p class="fs-2 text-center text-white fw-bold py-4">$12.000.00</p> 
                     <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
                 </div>
             </div>
         </div>
 
         
-        <h2 class="display-5 text-center fw-bold pb-5">Categoría de Productos</h2>
+        <h2 class="display-4 text-center fw-bold py-5">Categoría de Productos</h2>
 
         
         <div class="d-flex flex-row justify-content-evenly align-self  pb-5">
@@ -188,21 +264,21 @@
             <div class="producto-card d-flex flex-column rounded-3 me-4">
                 <img src="categoria1.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
                 <div class="p-2 d-flex flex-column align-items-center"> 
-                    <p class="display-5 text-center text-dark m-5"> Oficina</p> 
+                    <p class="fs-2 text-center text-dark m-3"> Oficina</p> 
                 </div> 
             </div>
 
             <div class="producto-card d-flex flex-column rounded-3 me-4">
                 <img src="categoria2.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
                 <div class="p-2 d-flex flex-column align-items-center"> 
-                    <p class="display-5 text-center text-dark m-5"> Hogar</p>  
+                    <p class="fs-2 text-center text-dark m-3"> Hogar</p>  
                 </div>
             </div>
 
             <div class="producto-card d-flex flex-column rounded-3">
                 <img src="categoria3.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
                 <div class="p-2 d-flex flex-column align-items-center"> 
-                    <p class="display-5 text-center text-dark m-5"> Cocina</p> 
+                    <p class="fs-2 text-center text-dark m-3"> Cocina</p> 
                 </div>
             </div>
         </div>
@@ -212,37 +288,37 @@
             
             <div class="producto-card d-flex flex-column rounded-3 me-4">
                 <div class="p-2 d-flex flex-column align-items-center"> 
-                    <label class="display-5 text-center text-dark fw-bold m-2"> Categorías</label> 
-                    <label class="fs-2 text-center text-dark mb-1"> Cocina </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Oficina </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Jardín </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Cochera </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Dormitorio </label>
+                    <label class="fs-2 text-center text-dark fw-bold m-2"> Categorías</label> 
+                    <label class="fs-4 text-center text-dark mb-1"> Cocina </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Oficina </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Jardín </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Cochera </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Dormitorio </label>
                 </div> 
             </div>
 
             <div class="producto-card d-flex flex-column rounded-3 me-4">
                 <div class="p-2 d-flex flex-column align-items-center"> 
-                    <label class="display-5 text-center text-dark fw-bold m-2"> Sobre Nosotros</label> 
-                    <label class="fs-2 text-center text-dark mb-1"> Nuestra Historia </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Mision, Visión, Valores </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Carreras </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Política de Privacidad </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Términos del Servicio </label>
+                    <label class="fs-2 text-center text-dark fw-bold m-2"> Sobre Nosotros</label> 
+                    <label class="fs-4 text-center text-dark mb-1"> Nuestra Historia </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Mision, Visión, Valores </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Carreras </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Política de Privacidad </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Términos del Servicio </label>
                 </div> 
             </div>
 
             <div class="producto-card d-flex flex-column rounded-3 me-4">
                 <div class="p-2 d-flex flex-column align-items-center"> 
-                    <label class="display-5 text-center text-dark fw-bold m-2"> Soporte</label> 
-                    <label class="fs-2 text-center text-dark mb-1"> Preguntas Frecuentes </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Ayuda en Línea </label>
-                    <label class="fs-2 text-center text-dark mb-1"> Confianza y Seguridad </label>
+                    <label class="fs-2 text-center text-dark fw-bold m-2"> Soporte</label> 
+                    <label class="fs-4 text-center text-dark mb-1"> Preguntas Frecuentes </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Ayuda en Línea </label>
+                    <label class="fs-4 text-center text-dark mb-1"> Confianza y Seguridad </label>
                 </div> 
             </div>
         </div>
 
-        <h2 class="fs-3 text-center fw-bold pb-5">Toos los Derechos Reservados. TiendaMuebles</h2>
+        <h2 class="fs-5 text-center fw-bold pb-5">Toos los Derechos Reservados. TiendaMuebles</h2>
 
     </div>
 </html>
