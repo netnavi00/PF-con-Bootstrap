@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-
+<html>
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="utf-8">
@@ -8,7 +8,7 @@
         
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
+        <!-- Google fonts utilizados para la version con CSS- -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Enriqueta:wght@400;500;600;700&family=Jersey+10&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -41,284 +41,472 @@
                 color: #e4f5e5 !important;  
             }
 
+            .carousel-item a {
+                display: block; /* Para que el enlace ocupe todo el espacio */
+                overflow: hidden; /* Muy importante para que el zoom no se salga del contenedor */
+                position: relative; /* Para que la imagen dentro pueda posicionarse y animarse */
+            }
+
+            /* Efecto de zoom para las imágenes del carrusel */
+            .carousel-item a img {
+                transition: transform 0.5s ease; /* Transición suave para el zoom */
+                display: block; /* Asegura que la imagen no tenga espacio extra */
+                width: 100%; /* Asegura que la imagen ocupe el ancho completo */
+                height: auto; /* Mantiene la proporción de la imagen */
+            }
+
+            .carousel-item a:hover img {
+                transform: scale(1.05); /* Aplica un zoom del 5% al pasar el ratón */
+            }
+
             .producto-card {
-                 max-width: auto;
-                 height: auto; 
+                height: 100%;
             }
 
             .img-cont {
-                padding-top: 75%;
                 position: relative;
+                width: 100%;
+                aspect-ratio: 4 / 3; 
                 overflow: hidden;
-            }
-
-            .img-cont-2 {
-                position: relative;
-                overflow: hidden;
+                display: block;
             }
 
             .product-img-cover {
-                position: absolute;
-                top: 0;
-                left: 0;
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
+                object-fit: cover; 
+                object-position: center;
+                display: block;
+                transition: transform 0.4s ease;
             }
 
-            .row.pb-5.g-0 {
-                align-items: stretch;
+            .product-link:hover .product-img-cover {
+                transform: scale(1.1);
             }
 
-            .d-grid.product-grid-2-cols { 
-                display: block; 
+            .product-grid-2-cols {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: stretch; 
+                gap: 0;
             }
 
-             @media (min-width: 992px) {
-                /* Contenedor principal: Activa Grid y estira elementos */
-                .d-lg-grid.product-grid-2-cols {
-                    display: grid !important; 
-                    grid-template-columns: 1fr 1fr; 
-                    align-items: stretch; /* Crucial para igualar alturas */
+            .product-grid-item {
+                display: flex;
+                flex-direction: column;
+                height: 100%; 
+            }
+
+            .product-grid-item:last-child .bg-primary {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between; 
+                height: 100%; 
+                flex-grow: 1; 
+            }
+            /*Estilo para que se vuelva responsivo*/
+            @media (max-width: 991px) {
+                .product-grid-2-cols {
+                    display: flex;
+                    flex-direction: column;
                 }
 
-                /* --- SOLUCIÓN: Hacemos que la imagen imponga la altura --- */
-                .d-lg-grid.product-grid-2-cols .product-grid-item:first-child .img-cont {
-                    /* IMPORTANTE: Comenta o elimina height: 100%; */
-                    /* height: 100%; */ 
-                    
-                    /* IMPORTANTE: Mantenemos el padding-top (la altura de la imagen) 
-                    y aseguramos que el contenedor de la imagen se muestre como un bloque */
-                    padding-top: 75%; /* Mantiene la relación de aspecto de la imagen como referencia de altura */
-                    display: block;
+                .product-grid-item:first-child .img-cont {
+                    aspect-ratio: 4 / 3;
+                    width: 100%;
+                    height: auto;
                 }
-
-                /* --- Ajustes de bordes --- */
-                .d-lg-grid.product-grid-2-cols .product-grid-item:first-child .img-cont {
-                    border-top-right-radius: 0 !important;
-                    border-bottom-right-radius: 0 !important;
-                }
-                .d-lg-grid.product-grid-2-cols .product-grid-item:last-child .bg-primary {
-                    border-top-left-radius: 0 !important;
-                    border-bottom-left-radius: 0 !important;
+                
+                .product-grid-item:last-child .bg-primary {
+                    padding-top: 1rem !important;
+                    padding-bottom: 1rem !important;
                 }
             }
+            
+            .d-flex.product-grid-2-cols {
+                display: grid;
+            }
+            
+            .footer-link-item {
+                cursor: pointer;
+                padding: 0.2rem 0.5rem;
+                margin-bottom: 0.1rem;
+                border-radius: 5px;
+                font-size: 1.25rem; 
+                color: #212529; 
+                transition: background-color 0.3s ease, color 0.3s ease;
+                display: inline-block; 
+                text-decoration: none; 
+            }
+
+            .footer-link-item:hover {
+                background-color: #22ac6c;
+                color: white; 
+            }
+
+            .category-card {
+                cursor: pointer;
+                overflow: hidden; 
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                border: 1px solid #dee2e6; 
+            }
+
+            .category-card:hover {
+                transform: translateY(-5px); 
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /
+            }
+
+            .category-card:hover img {
+                transform: scale(1.05);
+                transition: transform 0.3s ease;
+            }
+
+            .category-card img {
+                transition: transform 0.3s ease; 
+            }
+
         </style>
 
-
-        <title>PROYECTO FINAL: FRONTEND FUNDAMENTALS></title>
+        <title>PROYECTO FINAL: FRONTEND FUNDAMENTALS</title>
         
     </head>
 
-    <div class="container-xl"> 
+    <body>
 
-        <h1 class="display-3 text-center fw-bold">Tienda de <span class="display-2 text-info fw-bold">Muebles</span></h1>
-
-        <ul class="nav nav-justified bg-dark fw-bold fs-5 ">
-            <li class="nav-item">
-                <a class="nav-link active text-light" aria-current="page" href="#">Inicio</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link active text-light" aria-current="page" href="#">Productos</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link active text-light" aria-current="page" href="#">Servicios</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link active text-light" aria-current="page" href="#">Contacto</a>
-            </li>
-        </ul>
-       
-        <div id="carrusel"  class="carousel slide carousel-fade" data-bs-ride="carousel">
-
-                <div class="carousel-indicators" >
-                    <button type="button" data-bs-target="#carrusel" data-bs-slide-to="0" class="active"></button>
-                    <button type="button" data-bs-target="#carrusel" data-bs-slide-to="1"></button>
-                    <button type="button" data-bs-target="#carrusel" data-bs-slide-to="2"></button>
-                </div>
-
-                <div class="carousel-inner">
-                    <div class="carousel-item active" data-bs-interval="4000">
-                        <img src="principal.jpg" class="d-block w-100 h-80 rounded-bottom-3" alt="Imagen 1">
-                        <div class="carousel-caption d-none d-md-block" >
-                            <h2>Producto Principal</h2>
-                        </div>
-                    </div>
-                    <div class="carousel-item" data-bs-interval="4000">
-                        <img src="producto1.jpg" class="d-block w-100 h-80 rounded-bottom-3" alt="Imagen 2">
-                         <div class="carousel-caption d-none d-md-block" >
-                            <h2>Producto 1</h2>
-                            <p> lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>
-                        </div>
-                    </div>
-                    <div class="carousel-item" data-bs-interval="4000">
-                        <img src="producto2.jpg" class="d-block w-100 h-80 rounded-bottom-3" alt="Imagen 3">
-                        <div class="carousel-caption d-none d-md-block" >
-                            <h2>Producto 2</h2>
-                        </div>
-                    </div>
-
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon"></span>
-                        <span class="visually-hidden"></span>
+        <div class="container-xl"> 
+            <!-- Título- -->
+            <h1 class="display-3 text-center fw-bold">Tienda de <span class="display-2 text-info fw-bold">Muebles</span></h1>
+            <!-- Barra de navegación- -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark fw-bold fs-5">
+                <div class="container">
+                    <a class="navbar-brand text-light" href="#"></a>
+                    <!-- Burger button para responsivo- -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav"
+                        aria-controls="menuNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
                     </button>
-
-                    <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next">
-                        <span class="carousel-control-next-icon"></span>
-                        <span class="visually-hidden"></span>
-                    </button>
-
-                </div>
-        </div>
-
-        <h2 class="display-5 text-center fw-bold py-5 img-fluid">Nuestros Productos</h2>
-
-
-        <div class="d-flex flex-column d-lg-grid product-grid-2-cols pb-5 g-0">
-            
-            <div class="product-grid-item order-0 order-lg-0">
-                <div class="img-cont rounded-top-3 rounded-lg-start-3 rounded-lg-top-0 overflow-hidden">
-                    <img src="producto1.jpg" class="product-img-cover" alt="Imagen del producto 1">
-                </div>
+                    <!-- Contenido del menú de navegación -->
+                    <div class="collapse navbar-collapse justify-content-center" id="menuNav">
+                        <ul class="nav navbar-justified bg-dark fw-bold fs-5 ">
+                            <li class="nav-item">
+                                <a class="nav-link active text-light" aria-current="page" href="#">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active text-light" aria-current="page" href="#">Productos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active text-light" aria-current="page" href="#">Servicios</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active text-light" aria-current="page" href="#">Contacto</a>
+                                <li class="nav-item ms-lg-3">
+                                    <a class="nav-link active text-light" href="#">
+                                        🛒 Carrito 
+                                        <span id="cart-counter" class="badge rounded-pill bg-danger">
+                                            0
+                                        </span>
+                                    </a>
+                                </li>
+                            </li>
+                        </ul>
+                    </div> 
+                </div> 
+            </nav>
+              
+            <!-- Carrusel -->
+            <div id="carrusel"  class="carousel slide carousel-fade" data-bs-ride="carousel">
+                    <div class="carousel-indicators" >
+                        <button type="button" data-bs-target="#carrusel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#carrusel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#carrusel" data-bs-slide-to="2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" data-bs-interval="4000">
+                            <a href="enlace_a_principal.html">
+                                <img src="principal.jpg" class="d-block w-100 rounded-bottom-3" alt="Imagen 1">
+                                <div class="carousel-caption d-none d-md-block" >
+                                    <h2>Producto Principal</h2>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="carousel-item" data-bs-interval="4000">
+                            <a href="enlace_a_producto1.html">
+                                <img src="producto1.jpg" class="d-block w-100 rounded-bottom-3" alt="Imagen 2">
+                                <div class="carousel-caption d-none d-md-block" >
+                                    <h2>Producto 1</h2>
+                                    <p> lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="carousel-item" data-bs-interval="4000">
+                            <a href="enlace_a_producto1.html">
+                                <img src="producto2.jpg" class="d-block w-100 rounded-bottom-3" alt="Imagen 3">
+                                <div class="carousel-caption d-none d-md-block" >
+                                    <h2>Producto 2</h2>
+                                </div>
+                            </a>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                            <span class="visually-hidden"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                            <span class="visually-hidden"></span>
+                        </button>
+                    </div>
             </div>
 
-            <div class="product-grid-item order-1 order-lg-0">
-                <div class="p-4 bg-primary rounded-bottom-3 rounded-lg-end-3 rounded-lg-bottom-0 d-flex flex-column justify-content-between"> 
-                    <p class="fs-1 text-center text-white fw-bold mt-0 pt-5"> Producto 1</p>
-                    <p class="fs-5 text-center text-white mb-0 px-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos maiores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
-                    <p class="fs-1 text-center text-white fw-bold mb-0 pt-5">$12.000.00</p> 
-                    <button class="btn button-link d-block mx-auto mb-0 pb-3"> Agregar al Carrito</button>
-                </div>
-            </div> 
-        </div>
+            <!-- Subtitulo -->
+            <h2 class="display-5 text-center fw-bold py-5 img-fluid">Nuestros Productos</h2>
 
-
-        <div class="d-flex flex-row justify-content-between align-self  pb-5 img-fluid">
-            
-            <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <div class="img-cont rounded-top-3">
-                    <img src="producto2.jpg" class="product-img-cover" alt="Imagen del producto 1">
+            <!-- Inician productos -->
+            <div class="product-grid-2-cols pb-5 g-0">
+                
+                <!-- Producto 1 -->
+                <div class="product-grid-item">
+                    <a href="#" class="product-link rounded-start-3">
+                        <div class="img-cont rounded-start-3">
+                            <img src="producto1.jpg" class="product-img-cover" alt="Imagen del producto 1">
+                        </div>
+                    </a>
                 </div>
-                <div class="p-1 bg-primary d-flex flex-column  rounded-bottom-3 align-items-center"> 
-                    <p class="fs-1 text-center text-white fw-bold m-3"> Producto 2</p>
-                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos maiores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
-                    <p class="fs-1 text-center text-white fw-bold py-4">$12.000.00</p> 
-                    <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
+
+                <div class="product-grid-item">
+                    <div class="p-4 bg-primary rounded-end-3 d-flex flex-column justify-content-between"> 
+                        <div class="text-center"> <p class="fs-1 text-white fw-bold mt-0 pt-5"> Producto 1</p>
+                             <p class="fs-5 text-white mb-0 px-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos maiores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
+                        </div>
+                        <div class="text-center pb-3"> <p class="fs-1 text-white fw-bold pt-5">$12.000.00</p> 
+                             <button class="btn button-link d-block mx-auto add-to-cart"> Agregar al Carrito</button>
+                        </div>
+                    </div>
                 </div> 
             </div>
 
-            <div class="producto-card d-flex flex-column rounded-3">
-                <div class="img-cont rounded-top-3">
-                    <img src="producto3.jpg" class="product-img-cover" alt="Imagen del producto 1">
+            <!-- Producto 2 - 3  -->
+            <div class="row pb-5 g-4 d-flex align-items-stretch">
+                
+                <div class="col-12 col-md-6 mb-4">
+                    <div class="producto-card card h-100 d-flex flex-column rounded-3">
+                        <a href="#" class="product-link rounded-top-3">
+                            <div class="img-cont rounded-top-3">
+                                <img src="producto2.jpg" class="product-img-cover rounded-top-3" alt="Imagen del producto 2">
+                            </div>
+                        </a>
+                        <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center flex-grow-1 justify-content-between"> 
+                            <div class="text-center">
+                                <p class="fs-1 text-white fw-bold m-3"> Producto 2</p>
+                                <p class="fs-5 text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos mayores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="fs-1 text-white fw-bold py-4">$12.000.00</p> 
+                                <button class="btn button-link d-block mx-auto add-to-cart mb-3"> Agregar al Carrito</button>  
+                            </div>
+                        </div> 
+                    </div>
                 </div>
-                <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
-                    <p class="fs-1 text-center text-white fw-bold m-3"> Producto 3</p>
-                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos maiores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
-                    <p class="fs-1 text-center text-white fw-bold py-4">$12.000.00</p> 
-                    <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
+
+                <div class="col-12 col-md-6 mb-4">
+                    <div class="producto-card card h-100 d-flex flex-column rounded-3">
+                        <a href="#" class="product-link rounded-top-3">
+                            <div class="img-cont rounded-top-3">
+                                <img src="producto3.jpg" class="product-img-cover rounded-top-3" alt="Imagen del producto 3">
+                            </div>
+                        </a>
+                        <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center flex-grow-1 justify-content-between"> 
+                             <div class="text-center">
+                                <p class="fs-1 text-white fw-bold m-3"> Producto 3</p>
+                                <p class="fs-5 text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus cumque quia eaque facilis. Est perferendis autem voluptates illo dignissimos mayores tempore magni provident amet suscipit doloribus, consequuntur ea ab enim</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="fs-1 text-white fw-bold py-4">$12.000.00</p> 
+                                <button class="btn button-link d-block mx-auto add-to-cart mb-3"> Agregar al Carrito</button>  
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <!-- Producto 4-5-6  -->
+            <div class="row pb-5 g-4 d-flex align-items-stretch">
+
+                <div class="col-12 col-lg-4 mb-4">
+                    <div class="producto-card card h-100 d-flex flex-column rounded-3">
+                        <a href="#" class="product-link rounded-top-3">
+                            <div class="img-cont rounded-top-3">
+                                <img src="producto4.jpg" class="product-img-cover rounded-top-3" alt="Imagen del producto 4">
+                            </div>
+                        </a>
+                        <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center flex-grow-1 justify-content-between"> 
+                            <div class="text-center">
+                                <p class="fs-2 text-white fw-bold m-3"> Producto 4</p>
+                                <p class="fs-5 text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="fs-2 text-white fw-bold py-4">$12.000.00</p> 
+                                <button class="btn button-link d-block mx-auto add-to-cart mb-3"> Agregar al Carrito</button>  
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4 mb-4">
+                    <div class="producto-card card h-100 d-flex flex-column rounded-3">
+                        <a href="#" class="product-link rounded-top-3">
+                            <div class="img-cont rounded-top-3">
+                                <img src="producto5.jpg" class="product-img-cover rounded-top-3" alt="Imagen del producto 5">
+                            </div>
+                        </a> 
+                        <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center flex-grow-1 justify-content-between"> 
+                            <div class="text-center">
+                                <p class="fs-2 text-white fw-bold m-3"> Producto 5</p>
+                                <p class="fs-5 text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="fs-2 text-white fw-bold py-4">$12.000.00</p> 
+                                <button class="btn button-link d-block mx-auto add-to-cart mb-3"> Agregar al Carrito</button>  
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4 mb-4">
+                    <div class="producto-card card h-100 d-flex flex-column rounded-3">
+                        <a href="#" class="product-link rounded-top-3">
+                            <div class="img-cont rounded-top-3">
+                                <img src="producto6.jpg" class="product-img-cover rounded-top-3" alt="Imagen del producto 6">
+                            </div>
+                        </a>
+                        <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center flex-grow-1 justify-content-between"> 
+                            <div class="text-center">
+                                <p class="fs-2 text-white fw-bold m-3"> Producto 6</p>
+                                <p class="fs-5 text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="fs-2 text-white fw-bold py-4">$12.000.00</p> 
+                                <button class="btn button-link d-block mx-auto add-to-cart mb-3"> Agregar al Carrito</button>  
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorías  -->
+            <h2 class="display-4 text-center fw-bold py-5">Categoría de Productos</h2>
+
+            <div class="row pb-5 g-4 d-flex align-items-stretch">
+                
+                <div class="col-12 col-md-4 mb-4">
+                    <a href="#" class="category-card card h-100 d-flex flex-column rounded-3 text-decoration-none text-dark">
+                        <img src="categoria1.jpg" class="img-fluid rounded-top-3" alt="Categoría Oficina">
+                        <div class="p-2 d-flex flex-column align-items-center flex-grow-1 justify-content-center"> 
+                            <p class="fs-2 text-center text-dark m-3"> Oficina</p> 
+                        </div> 
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-4 mb-4">
+                    <a href="#" class="category-card card h-100 d-flex flex-column rounded-3 text-decoration-none text-dark">
+                        <img src="categoria2.jpg" class="img-fluid rounded-top-3" alt="Categoría Hogar">
+                        <div class="p-2 d-flex flex-column align-items-center flex-grow-1 justify-content-center"> 
+                            <p class="fs-2 text-center text-dark m-3"> Hogar</p>  
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-4 mb-4">
+                    <a href="#" class="category-card card h-100 d-flex flex-column rounded-3 text-decoration-none text-dark">
+                        <img src="categoria3.jpg" class="img-fluid rounded-top-3" alt="Categoría Cocina">
+                        <div class="p-2 d-flex flex-column align-items-center flex-grow-1 justify-content-center"> 
+                            <p class="fs-2 text-center text-dark m-3"> Cocina</p> 
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+             <!-- Footer  -->
+            <div class="row pb-5 g-4 bg-info text-dark">
+                
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="p-2 d-flex flex-column align-items-center"> 
+                        <p class="fs-2 text-center text-dark fw-bold m-2"> Categorías</p> 
+                        <a href="#" class="footer-link-item"> Cocina </a>
+                        <a href="#" class="footer-link-item"> Oficina </a>
+                        <a href="#" class="footer-link-item"> Jardín </a>
+                        <a href="#" class="footer-link-item"> Cochera </a>
+                        <a href="#" class="footer-link-item"> Dormitorio </a>
+                    </div> 
+                </div>
+
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="p-2 d-flex flex-column align-items-center"> 
+                        <p class="fs-2 text-center text-dark fw-bold m-2"> Sobre Nosotros</p> 
+                        <a href="#" class="footer-link-item"> Nuestra Historia </a>
+                        <a href="#" class="footer-link-item"> Mision, Visión, Valores </a>
+                        <a href="#" class="footer-link-item"> Carreras </a>
+                        <a href="#" class="footer-link-item"> Política de Privacidad </a>
+                        <a href="#" class="footer-link-item"> Términos del Servicio </a>
+                    </div> 
+                </div>
+
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="p-2 d-flex flex-column align-items-center"> 
+                        <p class="fs-2 text-center text-dark fw-bold m-2"> Soporte</p> 
+                        <a href="#" class="footer-link-item"> Preguntas Frecuentes </a>
+                        <a href="#" class="footer-link-item"> Ayuda en Línea </a>
+                        <a href="#" class="footer-link-item"> Confianza y Seguridad </a>
+                    </div> 
+                </div>
+            </div>
+
+            <h2 class="fs-5 text-center fw-bold py-3">Toos los Derechos Reservados. TiendaMuebles</h2>
+
+        </div>
+
         </div>
         
-        
-        
-        <div class="d-flex flex-row justify-content-between align-self  pb-5 img-fluid">
-            
-            <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <img src="producto4.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-1 bg-primary d-flex flex-column  rounded-bottom-3 align-items-center"> 
-                    <p class="fs-2 text-center text-white fw-bold m-3"> Producto 4</p>
-                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                    <p class="fs-2 text-center text-white fw-bold py-4">$12.000.00</p> 
-                    <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
-                </div> 
-            </div>
+        <script>
+            // Obtener el contador del carrito por su ID
+            const cartCounter = document.getElementById('cart-counter');
+            // Obtener todos los botones con la clase 'add-to-cart'
+            const cartButtons = document.querySelectorAll('.add-to-cart');
 
-            <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <img src="producto5.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
-                    <p class="fs-2 text-center text-white fw-bold m-3"> Producto 5</p>
-                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                    <p class="fs-2 text-center text-white fw-bold py-4">$12.000.00</p> 
-                    <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
-                </div>
-            </div>
+            // Inicializar el contador
+            let itemCount = 0;
 
-            <div class="producto-card d-flex flex-column rounded-3">
-                <img src="producto6.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-1 bg-primary d-flex flex-column rounded-bottom-3 align-items-center"> 
-                    <p class="fs-2 text-center text-white fw-bold m-3"> Producto 6</p>
-                    <p class="fs-5 text-center text-white mb-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam deleniti sed recusandae vitae.</p>
-                    <p class="fs-2 text-center text-white fw-bold py-4">$12.000.00</p> 
-                    <button class="btn button-link d-block mx-auto"> Agregar al Carrito</button>   
-                </div>
-            </div>
-        </div>
+            // Función para actualizar el contador
+            function updateCart(event) {
+                // Previene el comportamiento por defecto si fuera un enlace
+                if (event) {
+                    event.preventDefault(); 
+                }
+                
+                // Incrementar el contador
+                itemCount++;
+                
+                // Actualizar el texto del badge
+                cartCounter.textContent = itemCount;
 
-        
-        <h2 class="display-4 text-center fw-bold py-5">Categoría de Productos</h2>
+                // Opcional: animar el botón al hacer click
+                const button = event.target;
+                button.classList.add('btn-success'); // Clase de Bootstrap para indicar éxito
+                button.textContent = '¡Añadido!';
+                
+                // Vuelve al texto original después de un breve tiempo
+                setTimeout(() => {
+                    button.classList.remove('btn-success');
+                    button.textContent = 'Agregar al Carrito';
+                }, 800);
+            }
 
-        
-        <div class="d-flex flex-row justify-content-evenly align-self  pb-5">
-            
-            <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <img src="categoria1.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-2 d-flex flex-column align-items-center"> 
-                    <p class="fs-2 text-center text-dark m-3"> Oficina</p> 
-                </div> 
-            </div>
+            // Asignar el evento click a cada botón de carrito
+            cartButtons.forEach(button => {
+                button.addEventListener('click', updateCart);
+            });
+        </script>
 
-            <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <img src="categoria2.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-2 d-flex flex-column align-items-center"> 
-                    <p class="fs-2 text-center text-dark m-3"> Hogar</p>  
-                </div>
-            </div>
-
-            <div class="producto-card d-flex flex-column rounded-3">
-                <img src="categoria3.jpg" class="img-fluid rounded-top-3" alt="Imagen del producto 1">
-                <div class="p-2 d-flex flex-column align-items-center"> 
-                    <p class="fs-2 text-center text-dark m-3"> Cocina</p> 
-                </div>
-            </div>
-        </div>
-
-
-        <div class="d-flex flex-row justify-content-evenly align-self pb-5 bg-info">
-            
-            <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <div class="p-2 d-flex flex-column align-items-center"> 
-                    <label class="fs-2 text-center text-dark fw-bold m-2"> Categorías</label> 
-                    <label class="fs-4 text-center text-dark mb-1"> Cocina </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Oficina </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Jardín </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Cochera </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Dormitorio </label>
-                </div> 
-            </div>
-
-            <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <div class="p-2 d-flex flex-column align-items-center"> 
-                    <label class="fs-2 text-center text-dark fw-bold m-2"> Sobre Nosotros</label> 
-                    <label class="fs-4 text-center text-dark mb-1"> Nuestra Historia </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Mision, Visión, Valores </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Carreras </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Política de Privacidad </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Términos del Servicio </label>
-                </div> 
-            </div>
-
-            <div class="producto-card d-flex flex-column rounded-3 me-4">
-                <div class="p-2 d-flex flex-column align-items-center"> 
-                    <label class="fs-2 text-center text-dark fw-bold m-2"> Soporte</label> 
-                    <label class="fs-4 text-center text-dark mb-1"> Preguntas Frecuentes </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Ayuda en Línea </label>
-                    <label class="fs-4 text-center text-dark mb-1"> Confianza y Seguridad </label>
-                </div> 
-            </div>
-        </div>
-
-        <h2 class="fs-5 text-center fw-bold pb-5">Toos los Derechos Reservados. TiendaMuebles</h2>
-
-    </div>
+    </body>
 </html>
+
+<!-- Hecho por Juan Ernesto Vega Nanni - Frontend Fundamentals - -->
