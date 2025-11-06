@@ -467,40 +467,28 @@
         </div>
         
         <script>
-            // Obtener el contador del carrito por su ID
+
             const cartCounter = document.getElementById('cart-counter');
-            // Obtener todos los botones con la clase 'add-to-cart'
             const cartButtons = document.querySelectorAll('.add-to-cart');
-
-            // Inicializar el contador
             let itemCount = 0;
-
-            // Función para actualizar el contador
             function updateCart(event) {
-                // Previene el comportamiento por defecto si fuera un enlace
+               
                 if (event) {
                     event.preventDefault(); 
                 }
-                
-                // Incrementar el contador
+
                 itemCount++;
                 
-                // Actualizar el texto del badge
                 cartCounter.textContent = itemCount;
-
-                // Opcional: animar el botón al hacer click
                 const button = event.target;
-                button.classList.add('btn-success'); // Clase de Bootstrap para indicar éxito
+                button.classList.add('btn-success'); 
                 button.textContent = '¡Añadido!';
-                
-                // Vuelve al texto original después de un breve tiempo
                 setTimeout(() => {
                     button.classList.remove('btn-success');
                     button.textContent = 'Agregar al Carrito';
                 }, 800);
             }
 
-            // Asignar el evento click a cada botón de carrito
             cartButtons.forEach(button => {
                 button.addEventListener('click', updateCart);
             });
